@@ -35,9 +35,10 @@ Everything needed is inside this skill folder:
    - Reply briefly: what was made, decisions to confirm (default size used, copy on or off the image, Pro features shown, sample data invented), and one next step.
 
 ## Non-negotiables
+- Outlines, borders and lines are 2px at most in the final image. Enlarge pieces only with `scaled()` or `blog_cover()`, which keep strokes at their real width.
 - Blog covers are always 1920×1080. Blog covers and profile banners carry no text: illustration only, one real anchor plus linked support (see `references/formats.md`). Never make YouTube thumbnails with this skill.
 - Mix colours at random: call `pick_pairing()` with no index (or `blog_colour()` for blog covers) so every request gets a fresh random pairing. Never default to the first pairing or reuse the one from the previous graphic. Within a set, each graphic gets a different pairing; purple grounds for emphasis and expanded cards.
-- Emails are complete and quiet (`quiet_email()`), fitted to the width and running off the bottom only. Phones are zoomed in and crop off the bottom.
+- Emails adapt to the design: show only as much of the email as the layout and the story need (the header and headline, a product row, or just the CTA area), cropped wherever the frame ends. Never shrink the email or squeeze the layout to fit the whole email in; what is visible must still read as a real email with normal hierarchy. Phones adapt to the design: size and crop the phone to what the layout needs (a full device, a tight crop on the conversation, or just the top of the screen). Never force a full-size phone, and never leave its screen mostly empty.
 - Equal outer margins and equal internal spacing; no overlap with the anchor; the same outline on every floating card; no large empty areas; four cards as two large + two small, diagonal.
 - Every support card is tied to what it describes: connected to its step or module with `links()`, or laid over its row as an outlined overlay. Support cards go on one side of the anchor, and each logo appears once. Stories keep their top and bottom safe zones. See `references/brand-guide.md` (Connections and overlays) and `references/formats.md`.
 - Light grounds use `fluentcrm-logo-light-bg`; badges on tinted grounds are solid purple.

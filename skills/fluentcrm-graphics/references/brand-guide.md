@@ -62,9 +62,9 @@ Calm, capable, product-first, confident and spacious: a serious marketing platfo
 
 ## Imagery and layout
 - Product UI only, rebuilt in markup. No stock photos, people photos, 3D renders or random illustrations.
-- **Sample emails are complete.** Everything visible reads as a finished email: subject, brand header, hero, body, products or sections, footer with "Manage preferences". Emails are long, so they run off the **bottom** edge only, never the sides or top; size them to fit the panel width.
+- **Sample emails adapt.** Emails adapt to the design: show only as much of the email as the layout and the story need (the header and headline, a product row, or just the CTA area), cropped wherever the frame ends. Never shrink the email or squeeze the layout to fit the whole email in; what is visible must still read as a real email with normal hierarchy.
 - **Sample emails are quiet** by default (`quiet_email()`): white body, pale tinted hero with a flat illustration, outline button, grey lines for body copy, so the flow and the headline lead. The bold version (`fernly_email()`) is only for graphics where the email itself is the anchor.
-- **Phones are zoomed in:** the phone is the anchor, scaled so its header and messages fill the frame and the rest crops off the bottom.
+- **Phones adapt.** Phones adapt to the design: size and crop the phone to what the layout needs (a full device, a tight crop on the conversation, or just the top of the screen). Never force a full-size phone, and never leave its screen mostly empty.
 - **Spacing and overlap:** outer margins are equal on all four sides; inside a panel the spacing is equal everywhere (panel edge → element → element → edge). Support cards never overlap the anchor; only the brand icon tile may sit over a corner. Exception: product UI crop heroes (archetype 4) may layer their cards over the crop's edge, as in the approved CRM features hero.
 - **Outlines are consistent:** every floating card (campaign, inbox, stats, link clicks, revenue) carries the same 2px `#D9B8F2` outline.
 - **No large empty areas:** cards fill the frame evenly except a defined copy zone. Four cards: two large + two small placed diagonally (`grid4()`), equal widths, columns ending on one line; an equal 2×2 grid is the fallback. Neighbouring cards match in size, so a single-row card becomes a list when its neighbours are lists.
@@ -80,11 +80,12 @@ Calm, capable, product-first, confident and spacious: a serious marketing platfo
 - **Contact rows and profile:** warm grey `#F2EEE8` or peach initials avatars, status badges, tag and list chips, tabs with an ink underline on the active tab.
 
 ## Connections and overlays (0.1.2)
-- **One connector style** for joining a card to UI (`links()`): a solid 2.5px line in a quiet tone, white on light panels and `#E4D6FB` on purple, with round caps and a small solid dot only at the target end. Lines that cross into a white UI use lilac `#B494EE`. Use right angles with rounded corners (`elbow()`) when the ends don't line up. No dashes and no ring dots: that style read as AI-made. Automation step connectors keep the product's own dashed line with ⊕.
+- **One connector style** for joining a card to UI (`links()`): a solid 2px line in a quiet tone, white on light panels and `#E4D6FB` on purple, with round caps and a small solid dot only at the target end. Lines that cross into a white UI use lilac `#B494EE`. Use right angles with rounded corners (`elbow()`) when the ends don't line up. No dashes and no ring dots: that style read as AI-made. Automation step connectors keep the product's own dashed line with ⊕.
 - **Cards connect to what they describe:** a card beside a flow connects to its exact step and is centred on it; a card about a module (Campaigns, Automations) sits outside the screen and connects to that nav item.
 - **Row cards overlay their row:** a card about one contact or record sits over that row as an outlined overlay, with no connector. The contact pill gets the 2px outline too (`outlined_pill()`).
 - **Group support cards** on one side and the anchor on the other; never split cards around the anchor to force symmetry.
 - **Match card size to the block scale** and centre the flow and its cards vertically in the panel.
+- **Strokes are 2px at most, as rendered.** Outlines, borders, rings and connector lines never exceed 2px in the final image. `scaled()` and `blog_cover()` keep stroke widths constant when they enlarge a scene (`keep_strokes()`), so never hand-scale a group with a bare CSS transform.
 - **A logo appears once per graphic.**
 - **Two small cards stack tightly** with a 24 to 32px gap. A gap beside a flow is filled by one small result card next to its step, never by spreading the cards apart.
 

@@ -1,3 +1,4 @@
+import re
 """FluentCRM graphics kit: HTML building blocks for website-illustration-style boards.
 
 Import from a generator script:
@@ -397,10 +398,23 @@ def quiet_email(x, y, w, h, subject='Welcome to fernly, Grace', headline="Glad y
             f'<div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid {LINE}; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 8.5px; color: {MUTED}"><span>fernly · 14 Garden Row, Austin</span><span><span style="color: {PURPLE}; font-weight: 700">Manage preferences</span> · Unsubscribe</span></div></div>')
 
 # ---------------------------------------------------------------- scaling for large formats (0.1.1)
+MAX_STROKE = 2   # px, as seen in the final image: no outline, border, ring or line is ever thicker
+
+def keep_strokes(html, k):
+    """Undo the scaling of strokes inside a scaled group, so a 2px outline still renders at 2px (never 2px × k).
+    Applies to CSS borders/outlines ('Npx solid|dashed'), box-shadow rings ('0 0 0 Npx') and SVG stroke-width."""
+    if k <= 1:
+        return html
+    f = lambda v: f'{min(float(v), MAX_STROKE) / k:.2f}'
+    html = re.sub(r'(\d*\.?\d+)px (solid|dashed|dotted)', lambda m: f'{f(m.group(1))}px {m.group(2)}', html)
+    html = re.sub(r'0 0 0 (\d*\.?\d+)px', lambda m: f'0 0 0 {f(m.group(1))}px', html)
+    html = re.sub(r'stroke-width="(\d*\.?\d+)"', lambda m: f'stroke-width="{f(m.group(1))}"', html)
+    return html
+
 def scaled(x, y, html, w, h, k=1.7):
     """Place card-sized kit pieces on 1080+ formats: w/h are the piece's NATIVE size; k scales it from the top-left.
     Typical at 1080 wide: phone k≈2.2 (zoomed, cropped off the bottom), support cards k≈1.67, block flows k≈1.25."""
-    return f'<div style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; transform: scale({k}); transform-origin: top left">{html}</div>'
+    return f'<div style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; transform: scale({k}); transform-origin: top left">{keep_strokes(html, k)}</div>'
 
 
 # ---- 0.1.2: connected cards and overlays -------------------------------------------------
@@ -420,11 +434,11 @@ def elbow(x0, y0, x1, y1, r=14):
     return f'M{x0} {y0} V{y1 - dy*r} Q{x0} {y1} {x0 + dx*r} {y1} H{x1}'
 
 def links(w, h, paths, ends, color='#FFFFFF'):
-    """The one card-to-UI connector style (0.1.3): a solid 2.5px line in a quiet tone (white on light panels,
+    """The one card-to-UI connector style (0.1.3): a solid 2px line in a quiet tone (white on light panels,
     #E4D6FB on purple), round caps, no dashes and no ringed dots. ends: [(x, y), ...] in pairs (start, target);
     only the target end gets a small solid dot. Place last so the dot sits on top of the edge it meets."""
     return (f'<svg style="position: absolute; left: 0; top: 0; pointer-events: none" width="{w}" height="{h}" aria-hidden="true">'
-            + ''.join(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' for d in paths)
+            + ''.join(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' for d in paths)
             + ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="{color}"/>' for i, (x, y) in enumerate(ends) if i % 2) + '</svg>')
 
 
@@ -436,4 +450,4 @@ def blog_cover(inner, panel):
     top at y 48 and running past y 532; left column centred on y 266), scaled x1.7, centred horizontally and dropped
     120px so the anchor crops at the bottom edge."""
     return (f'<div style="position: absolute; inset: 0; background: {panel}; overflow: hidden">'
-            f'<div style="position: absolute; left: 21px; top: 120px; width: 1104px; height: 532px; transform: scale(1.7); transform-origin: 0 0">{inner}</div></div>')
+            f'<div style="position: absolute; left: 21px; top: 120px; width: 1104px; height: 532px; transform: scale(1.7); transform-origin: 0 0">{keep_strokes(inner, 1.7)}</div></div>')

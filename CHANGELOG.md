@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.8 (2026-12-07)
+- **Strokes are 2px at most, as rendered.** `scaled()` and `blog_cover()` used to enlarge outlines with everything else, so a 2px card outline showed at 3 to 5px. The new `keep_strokes()` divides border, ring and line widths by the scale factor and caps them at 2px, so outlines stay 2px in the final image. Connector lines dropped from 2.5px to 2px, and a 4px reference in the automation guide is now 2px.
+- Blog cover examples were re-rendered with the thinner strokes.
+
+## 0.1.7 (2026-12-02)
+- **Phones adapt to the design.** Each phone is sized and cropped to what the layout needs, whether that's a full device, a tight crop on the conversation or just the top of the screen. The skill no longer forces a full-size phone in every graphic.
+- **Emails adapt to the design.** The image shows only as much of the email as the layout and story need, cropped wherever the frame ends. The skill no longer shrinks the layout to fit the whole email. What's visible still reads as a real email.
+
 ## 0.1.6 (2026-11-25)
 - **Eight background colours with equal weight:** Apricot, Orchid, Coral, Lavender, Mint, Aqua, Butter and Periwinkle, each with its own light tint. This replaces the old six pairings, which had only four different colours and gave Lavender double weight. Sky, Sand, Rose and Sage were reviewed and left out.
 - The brand guide colour list and the blog cover examples are updated.

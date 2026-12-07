@@ -32,7 +32,7 @@ Proven layouts from the test runs. Each lists size, ground, safe zones, scene an
   - **Anchor plus cards:** the left column is two related cards at the same scale, about k 1.27, stacked tightly with a 24 to 32px gap and centred vertically as a pair. When their targets are far apart, the links bend at rounded corners outside the screen; the cards never spread apart. Example: segments uses Segment rules and Joined this week; a campaign report uses the campaign card and Sent to.
   - **Automation as the anchor:** the automation editor screen, with a header, Active toggle, dotted canvas and the flow. The left cards are the entry (who triggered it) and the result (who reached the end), linked to the first and last steps.
   - **Automation plus email:** the flow sits directly on the panel at block scale about 1.0, with no frame or background. The realistic email, about 440px wide, sits on the right. One line runs from the send step to the email. One small result card fills the gap beside the step it belongs to, such as "Cart recovered" beside the goal, without touching the email.
-- **Realistic email:** the email follows normal email hierarchy: inbox bar, brand header, headline, body, product rows with thumbnails and prices, subtotal, a full-width CTA and a footer note. Never shrink the email to make room for cards.
+- **Realistic email:** the email follows normal email hierarchy, shown only as far as the layout needs and cropped where the frame ends: inbox bar, brand header, headline, body, product rows with thumbnails and prices, subtotal, a full-width CTA and a footer note. Never shrink the email to make room for cards.
 - **Avoid:** components on both sides, flat decorative illustrations, and enlarging the anchor to fill space. All of these were tested and rejected.
 - **Examples:** `examples/blog-cover-cart-email-1920x1080`, `blog-cover-automation-email-1920x1080`, `blog-cover-automation-1920x1080`, `blog-cover-segments-1920x1080`, `blog-cover-report-1920x1080`, `blog-cover-sms-1920x1080`.
 
@@ -45,8 +45,8 @@ Proven layouts from the test runs. Each lists size, ground, safe zones, scene an
 ## Social post: 1080×1080 (also 1080×1350, 1080×1920)
 - `fluentcrm-logo-light-bg` and a solid purple badge on top, Manrope 62 to 64px headline and a supporting line, 72px edge padding. Illustration never posted without copy.
 - **The panel starts right under the copy:** 40 to 56px below the last line, not at a fixed top. It runs off the bottom and right.
-- **Scale everything up** with `scaled()`: phone k≈2.2, zoomed so its header and messages fill the panel and the rest crops off the bottom; support cards k≈1.67, same width, left-aligned, stacked with an equal gap. Equal 48px spacing panel edge → cards → phone → frame edge; no overlap.
-- An email scene follows the email rules: complete, fitted, runs off the bottom (e.g. top ~454, height to frame bottom + 30).
+- **Scale everything up** with `scaled()`: phone sized and cropped to the layout (no forced full-size phone); support cards k≈1.67, same width, left-aligned, stacked with an equal gap. Equal 48px spacing panel edge → cards → phone → frame edge; no overlap.
+- An email scene follows the email rules: show the part of the email the layout needs and crop the rest.
 - **Example:** `examples/social-post-1080x1080.dc.html`
 
 **Story (1080×1920):** keep about 250px clear at the top and 280px at the bottom for the platform UI. The panel sits inside those zones and does not bleed. The anchor (email, phone) is wide and centred and crops at the panel's bottom edge, with at most two support cards in one row above it. Never squeeze an email into a column beside cards.
