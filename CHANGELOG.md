@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.9 (2026-12-08)
+- **Purple `#7642E6` added** as the ninth background colour (light tint `#F1ECFD`). It's picked at random with equal weight alongside the other eight. It's the only dark background, so connector lines on it use `#E4D6FB`.
+
 ## 0.1.8 (2026-12-07)
 - **Strokes are 2px at most, as rendered.** `scaled()` and `blog_cover()` used to enlarge outlines with everything else, so a 2px card outline showed at 3 to 5px. The new `keep_strokes()` divides border, ring and line widths by the scale factor and caps them at 2px, so outlines stay 2px in the final image. Connector lines dropped from 2.5px to 2px, and a 4px reference in the automation guide is now 2px.
 - Blog cover examples were re-rendered with the thinner strokes.

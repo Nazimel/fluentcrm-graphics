@@ -30,7 +30,7 @@ CARD_OUTLINE = '#D9B8F2'
 OUTLINE = f'border: 2px solid {CARD_OUTLINE}'   # every floating card uses this outline
 
 # Ground + panel pairings. Use a different pairing for each graphic in a set.
-PAIRINGS = [   # (name, light ground, solid panel / blog background) — 8 distinct background colours, equal weight
+PAIRINGS = [   # (name, light ground, solid panel / blog background) — 9 distinct background colours, equal weight
     ('Apricot', '#FFF6EC', '#FFCC99'),
     ('Orchid', '#FBF0FD', '#E3B7F1'),
     ('Coral', '#FFF1F0', '#FFA9A4'),
@@ -39,6 +39,7 @@ PAIRINGS = [   # (name, light ground, solid panel / blog background) — 8 disti
     ('Aqua', '#EAFBFA', '#A3E4E0'),
     ('Butter', '#FFFBEA', '#FFE08A'),
     ('Periwinkle', '#EEF0FF', '#B8C1FA'),
+    ('Purple', '#F1ECFD', '#7642E6'),   # brand purple: the only dark background; links switch to #E4D6FB on it
 ]
 EMPHASIS_GROUNDS = ('#7742E6', '#5F35B8')   # expanded/hover and emphasis cards
 
